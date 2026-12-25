@@ -19,7 +19,7 @@
 学术研究Bot/
 ├── README.md                     ← 你在这里：总览 + 部署指南
 ├── bot.md                        ← 合并版系统提示词（单Bot平台直接粘贴）
-├── 页面文案.md                    ← 上架文案：能力介绍 / 擅长领域 / 试试这样问我
+├── page-copy.md                  ← 上架文案（英文）：能力介绍 / 擅长领域 / 试试这样问我
 ├── config/
 │   ├── academic-research-bot.json ← 机器可读配置：11个Bot、DAG、闸门、剧本、阶段条件、模板索引
 │   └── id-registry.md            ← 唯一编号与判据权威：slug、G1–G5（含三态）、C1–C4、L1–L7、HB 编号、占位符规范

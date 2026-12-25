@@ -20,7 +20,7 @@ academic-research-bot/
 ├── README.md                     ← you are here (Chinese): overview + deployment guide
 ├── README.en.md                  ← this file (English)
 ├── bot.md                        ← merged single-Bot system prompt (paste into any single-Bot platform)
-├── 页面文案.md                    ← listing copy: capabilities / domains / starter prompts (Chinese)
+├── page-copy.md                  ← listing copy: capabilities / domains / starter prompts
 ├── config/
 │   ├── academic-research-bot.json ← machine-readable config: 11 Bots, DAG, gates, playbooks, stage conditions, template index
 │   └── id-registry.md            ← single source of truth for IDs and criteria: slugs, G1–G5 (incl. three-state), C1–C4, L1–L7, HB IDs, placeholders
