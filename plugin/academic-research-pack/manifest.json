@@ -1,0 +1,8 @@
+{
+  "id": "academic-research-pack",
+  "name": "学术研究全流程",
+  "version": "1.0.0",
+  "entry": "./index.js",
+  "inject": ["react"],
+  "description": "学术研究Bot 插件：11 个科研 Bot 提示词、10 份交付模板、G1–G5 质量闸门与全流程 DAG 速查，支持搜索、复制与下载。"
+}

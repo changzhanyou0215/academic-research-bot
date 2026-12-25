@@ -1,0 +1,19 @@
+# 本地令牌与生成物（不入库）
+setup/api_token.txt
+setup/created_bots.json
+setup/instructions/
+
+# 开发过程档案
+reviews/
+.agent-teams/
+.memsearch/
+
+# Python
+__pycache__/
+*.pyc
+
+# 系统与临时文件
+Thumbs.db
+.DS_Store
+_tmp*
+*.tmp

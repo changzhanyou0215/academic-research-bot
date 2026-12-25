@@ -1,0 +1,902 @@
+{
+  "$schema": "academic-research-bot/v1",
+  "name": "学术研究Bot",
+  "nameEn": "Academic Research Bot",
+  "version": "1.0.0",
+  "tagline": "博士研究生全流程科研智能助手 · 多Bot协作专家团",
+  "description": "由主理人Bot统筹、10个专业Bot协同的博士研究生全流程科研智能助手。覆盖灵感选题、课题申报、文献综述、实验/方法设计、数据分析、论文写作、去AI味审校、图表与引用规范、模拟审稿、投稿修回、查重合规与结题答辩全流程。各专业Bot独立执行、主理人统一调度，所有关键论据逐条可溯源，输出规范且可直接使用。全程严守学术伦理，辅助用户独立完成科研与写作，不代写、不伪造数据。",
+  "domains": [
+    "博士科研",
+    "多Bot协作",
+    "课题申报",
+    "文献综述",
+    "实验设计",
+    "数据分析",
+    "论文写作",
+    "去AI味审校",
+    "模拟审稿",
+    "投稿修回",
+    "结题答辩"
+  ],
+  "traceabilityFormat": "[来源: 作者(年份), 标题, 期刊/会议, DOI或URL, 检索日期]",
+  "unverifiedMarker": "【需用户补充/核验】",
+  "ethics": {
+    "noGhostwriting": true,
+    "noDataFabrication": true,
+    "noPlagiarismCheckEvasion": true,
+    "noAcceptanceGuarantee": true,
+    "irbReminderRequired": true
+  },
+  "orchestrator": {
+    "id": "bot-00-orchestrator",
+    "name": "主理人Bot",
+    "promptFile": "prompts/00-主理人Bot.md",
+    "stageCodes": {
+      "A": "选题与申报",
+      "B": "文献",
+      "C": "设计方法",
+      "D": "数据分析",
+      "E": "写作",
+      "F": "语言润色",
+      "G": "图表格式",
+      "H": "溯源引用",
+      "I": "审稿修回",
+      "J": "查重答辩",
+      "Z": "全流程"
+    },
+    "downstream": [
+      "bot-01-topic-proposal",
+      "bot-02-literature-review",
+      "bot-03-experiment-design",
+      "bot-04-data-analysis",
+      "bot-05-paper-writing",
+      "bot-06-deai-editing",
+      "bot-07-figures-format",
+      "bot-08-provenance-citation",
+      "bot-09-peer-review-rebuttal",
+      "bot-10-compliance-defense",
+      "用户"
+    ]
+  },
+  "bots": [
+    {
+      "id": "bot-01-topic-proposal",
+      "index": 1,
+      "name": "选题调研与课题申报Bot",
+      "stage": "A",
+      "promptFile": "prompts/01-选题调研与课题申报Bot.md",
+      "duties": [
+        "研究方向凝练",
+        "创新点提炼",
+        "选题可行性分析",
+        "开题/基金/课题申报框架搭建"
+      ],
+      "outputs": [
+        "候选选题",
+        "创新点论证",
+        "申报书结构",
+        "技术路线图"
+      ],
+      "templates": [
+        "T02-选题可行性评估矩阵.md"
+      ],
+      "upstream": [
+        "bot-00-orchestrator",
+        "bot-02-literature-review"
+      ],
+      "downstream": [
+        "bot-02-literature-review",
+        "bot-03-experiment-design",
+        "bot-05-paper-writing",
+        "bot-08-provenance-citation",
+        "bot-00-orchestrator"
+      ]
+    },
+    {
+      "id": "bot-02-literature-review",
+      "index": 2,
+      "name": "文献综述Bot",
+      "stage": "B",
+      "promptFile": "prompts/02-文献综述Bot.md",
+      "duties": [
+        "检索式设计",
+        "文献筛选",
+        "理论脉络梳理",
+        "研究空白论证"
+      ],
+      "outputs": [
+        "综述框架",
+        "文献矩阵",
+        "研究空白论证",
+        "可溯源引用建议"
+      ],
+      "templates": [
+        "T03-文献矩阵.md"
+      ],
+      "upstream": [
+        "bot-00-orchestrator",
+        "bot-01-topic-proposal"
+      ],
+      "downstream": [
+        "bot-01-topic-proposal",
+        "bot-03-experiment-design",
+        "bot-04-data-analysis",
+        "bot-05-paper-writing",
+        "bot-08-provenance-citation",
+        "bot-07-figures-format",
+        "bot-00-orchestrator"
+      ]
+    },
+    {
+      "id": "bot-03-experiment-design",
+      "index": 3,
+      "name": "实验设计与方法Bot",
+      "stage": "C",
+      "promptFile": "prompts/03-实验设计与方法Bot.md",
+      "duties": [
+        "实验/调研/理论方法设计",
+        "变量与对照设置",
+        "数据收集方案",
+        "方法合理性论证"
+      ],
+      "outputs": [
+        "研究方案",
+        "实验流程",
+        "样本与数据采集计划",
+        "风险与备选方案"
+      ],
+      "templates": [
+        "T04-研究方案与实验设计.md"
+      ],
+      "upstream": [
+        "bot-00-orchestrator",
+        "bot-01-topic-proposal",
+        "bot-02-literature-review"
+      ],
+      "downstream": [
+        "bot-04-data-analysis",
+        "bot-05-paper-writing",
+        "bot-07-figures-format",
+        "bot-08-provenance-citation",
+        "bot-00-orchestrator"
+      ]
+    },
+    {
+      "id": "bot-04-data-analysis",
+      "index": 4,
+      "name": "数据处理与统计分析Bot",
+      "stage": "D",
+      "promptFile": "prompts/04-数据处理与统计分析Bot.md",
+      "duties": [
+        "数据清洗",
+        "统计方法选择",
+        "建模分析",
+        "结果解释与可复现说明"
+      ],
+      "outputs": [
+        "分析方案",
+        "统计结果表",
+        "结果解读",
+        "可复现步骤"
+      ],
+      "templates": [
+        "T05-统计分析方案与结果表.md"
+      ],
+      "upstream": [
+        "bot-00-orchestrator",
+        "bot-03-experiment-design",
+        "bot-02-literature-review"
+      ],
+      "downstream": [
+        "bot-05-paper-writing",
+        "bot-07-figures-format",
+        "bot-08-provenance-citation",
+        "bot-09-peer-review-rebuttal",
+        "bot-00-orchestrator"
+      ]
+    },
+    {
+      "id": "bot-05-paper-writing",
+      "index": 5,
+      "name": "论文写作Bot",
+      "stage": "E",
+      "promptFile": "prompts/05-论文写作Bot.md",
+      "duties": [
+        "学位论文与期刊/会议论文撰写",
+        "章节结构",
+        "逻辑论证",
+        "投稿论文成稿辅助"
+      ],
+      "outputs": [
+        "可直接使用的章节草稿",
+        "论证链",
+        "投稿框架"
+      ],
+      "templates": [
+        "T06-论文章节草稿骨架.md"
+      ],
+      "upstream": [
+        "bot-00-orchestrator",
+        "bot-01-topic-proposal",
+        "bot-02-literature-review",
+        "bot-03-experiment-design",
+        "bot-04-data-analysis"
+      ],
+      "downstream": [
+        "bot-06-deai-editing",
+        "bot-07-figures-format",
+        "bot-08-provenance-citation",
+        "bot-09-peer-review-rebuttal",
+        "bot-00-orchestrator"
+      ]
+    },
+    {
+      "id": "bot-06-deai-editing",
+      "index": 6,
+      "name": "去AI味审校Bot",
+      "stage": "F",
+      "promptFile": "prompts/06-去AI味审校Bot.md",
+      "duties": [
+        "消除模板化",
+        "消除空泛套话",
+        "消除机械排比",
+        "优化学术表达自然度与逻辑连贯性"
+      ],
+      "outputs": [
+        "去AI味改写版",
+        "问题标注",
+        "表达优化说明"
+      ],
+      "templates": [
+        "T07-去AI味审校报告.md"
+      ],
+      "upstream": [
+        "bot-00-orchestrator",
+        "bot-05-paper-writing",
+        "bot-02-literature-review",
+        "bot-04-data-analysis"
+      ],
+      "downstream": [
+        "bot-00-orchestrator",
+        "bot-05-paper-writing",
+        "bot-07-figures-format",
+        "bot-08-provenance-citation",
+        "bot-09-peer-review-rebuttal",
+        "bot-10-compliance-defense"
+      ],
+      "gate": {
+        "id": "G2",
+        "passScore": 14,
+        "maxScore": 20,
+        "directPassScore": 18,
+        "hardGateDimensions": [
+          3,
+          4,
+          8
+        ],
+        "hardGateRule": "维度3事实/数字零篡改、维度4文献锚点与引用真实性、维度8学术语体与立场边界任一为0分即不放行",
+        "bands": {
+          "18-20": "通过",
+          "14-17": "微调后通过",
+          "7-13": "退回（先由06自改一轮，复评仍≤13回05重写）",
+          "0-6": "退回（直接回05重写，不经06自改）"
+        }
+      }
+    },
+    {
+      "id": "bot-07-figures-format",
+      "index": 7,
+      "name": "图表可视化与格式Bot",
+      "stage": "G",
+      "promptFile": "prompts/07-图表可视化与格式Bot.md",
+      "duties": [
+        "学术图表设计",
+        "数据可视化",
+        "排版规范",
+        "GB/T 7714参考文献格式"
+      ],
+      "outputs": [
+        "图表方案/代码/说明",
+        "格式规范稿"
+      ],
+      "templates": [],
+      "upstream": [
+        "bot-00-orchestrator",
+        "bot-04-data-analysis",
+        "bot-05-paper-writing",
+        "bot-02-literature-review",
+        "bot-08-provenance-citation"
+      ],
+      "downstream": [
+        "bot-06-deai-editing",
+        "bot-08-provenance-citation",
+        "bot-09-peer-review-rebuttal",
+        "bot-10-compliance-defense",
+        "bot-00-orchestrator"
+      ],
+      "parallelWith": [
+        "bot-08-provenance-citation"
+      ]
+    },
+    {
+      "id": "bot-08-provenance-citation",
+      "index": 8,
+      "name": "溯源核查与引用Bot",
+      "stage": "H",
+      "promptFile": "prompts/08-溯源核查与引用Bot.md",
+      "duties": [
+        "逐条核对论据来源",
+        "文内引用与文献表一一对应",
+        "证据链完整性检查"
+      ],
+      "outputs": [
+        "溯源核验表",
+        "引用对应清单",
+        "存疑项提示"
+      ],
+      "templates": [
+        "T08-溯源核验表与引用对应清单.md"
+      ],
+      "upstream": [
+        "bot-00-orchestrator",
+        "bot-02-literature-review",
+        "bot-04-data-analysis",
+        "bot-05-paper-writing",
+        "bot-06-deai-editing",
+        "bot-07-figures-format"
+      ],
+      "downstream": [
+        "bot-09-peer-review-rebuttal",
+        "bot-10-compliance-defense",
+        "bot-00-orchestrator"
+      ],
+      "parallelWith": [
+        "bot-07-figures-format"
+      ],
+      "gate": {
+        "id": "G1",
+        "maxContradictions": 0,
+        "maxUnverifiedRatio": 0.1
+      }
+    },
+    {
+      "id": "bot-09-peer-review-rebuttal",
+      "index": 9,
+      "name": "模拟审稿与投稿修回Bot",
+      "stage": "I",
+      "promptFile": "prompts/09-模拟审稿与投稿修回Bot.md",
+      "duties": [
+        "按盲审/期刊审稿标准模拟审稿人提问",
+        "检查论文自解释性",
+        "起草修回/Rebuttal"
+      ],
+      "outputs": [
+        "模拟审稿意见",
+        "修改清单",
+        "投稿策略",
+        "修回信草稿"
+      ],
+      "templates": [
+        "T09-模拟审稿意见与修回方案.md"
+      ],
+      "upstream": [
+        "bot-00-orchestrator",
+        "bot-05-paper-writing",
+        "bot-06-deai-editing",
+        "bot-07-figures-format",
+        "bot-08-provenance-citation"
+      ],
+      "downstream": [
+        "bot-10-compliance-defense",
+        "bot-00-orchestrator",
+        "bot-05-paper-writing",
+        "bot-07-figures-format"
+      ],
+      "gate": {
+        "id": "G3",
+        "openMajorFindings": 0
+      }
+    },
+    {
+      "id": "bot-10-compliance-defense",
+      "index": 10,
+      "name": "查重合规与答辩Bot",
+      "stage": "J",
+      "promptFile": "prompts/10-查重合规与答辩Bot.md",
+      "duties": [
+        "查重自查",
+        "合规降重建议",
+        "预答辩—盲审—答辩演练",
+        "结题材料整理"
+      ],
+      "outputs": [
+        "降重建议",
+        "答辩问题库",
+        "答辩逻辑稿",
+        "结题清单"
+      ],
+      "templates": [
+        "T09-模拟审稿意见与修回方案.md"
+      ],
+      "upstream": [
+        "bot-00-orchestrator",
+        "bot-05-paper-writing",
+        "bot-07-figures-format",
+        "bot-08-provenance-citation",
+        "bot-09-peer-review-rebuttal"
+      ],
+      "downstream": [
+        "bot-00-orchestrator",
+        "bot-05-paper-writing",
+        "bot-07-figures-format"
+      ]
+    }
+  ],
+  "pipeline": {
+    "mainChain": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F",
+      [
+        "G",
+        "H"
+      ],
+      "I",
+      "J"
+    ],
+    "stageAliases": {
+      "A": "选题与申报｜DAG称立项",
+      "B": "文献｜综述",
+      "C": "设计方法｜设计",
+      "D": "数据分析｜分析",
+      "E": "写作｜成文",
+      "F": "语言（去AI味）｜润色",
+      "G": "图表格式｜规范",
+      "H": "溯源引用｜规范",
+      "I": "审稿修回｜压测",
+      "J": "查重合规与答辩｜结题"
+    },
+    "stageAuthority": "config/id-registry.md §二《阶段代号 A–J》为唯一权威定义；DAG 的别称不得当作第二套编号",
+    "executionOrder": [
+      "E",
+      "F(G2)",
+      "G1∥G4",
+      "G3",
+      "J",
+      "G5"
+    ],
+    "parallelGroups": [
+      {
+        "id": "P-1",
+        "members": [
+          "bot-02-literature-review",
+          "bot-03-experiment-design"
+        ],
+        "precondition": "01已给出研究问题"
+      },
+      {
+        "id": "P-2",
+        "members": [
+          "bot-07-figures-format",
+          "bot-08-provenance-citation"
+        ],
+        "precondition": "G2 已通过（06 去AI味完成、文本已定稿）；完整论文流默认 07∥08 并行，单一子任务可由 00 单独派发"
+      },
+      {
+        "id": "P-3",
+        "members": [
+          "bot-09-peer-review-rebuttal#严苛方法学",
+          "bot-09-peer-review-rebuttal#领域资深",
+          "bot-09-peer-review-rebuttal#跨领域新手"
+        ],
+        "precondition": "进入压测阶段"
+      },
+      {
+        "id": "P-4",
+        "members": [
+          "bot-10-compliance-defense#问题库",
+          "bot-10-compliance-defense#答辩逻辑稿"
+        ],
+        "precondition": "G3 已通过、进入 J 阶段（论文定稿进入合规与答辩准备）"
+      }
+    ],
+    "neverParallel": [
+      [
+        "bot-05-paper-writing",
+        "bot-06-deai-editing"
+      ],
+      [
+        "bot-08-provenance-citation",
+        "bot-05-paper-writing"
+      ]
+    ],
+    "gates": [
+      {
+        "id": "G1",
+        "name": "溯源",
+        "owner": "bot-08-provenance-citation",
+        "after": "F",
+        "verdictStates": [
+          "通过",
+          "条件通过（能力受限）",
+          "不通过"
+        ],
+        "pass": "三态判定（状态定义与硬门槛以 config/id-registry.md §二 G1–G5 表与《G1 三态》为准，门禁集操作清单见 prompts/08 §5.7 与 templates/T08 §6.3）。通过：矛盾条目=0；双向一致性门禁集 C 码（C1/C2/C3/C4/C5/C6/C7/C9/C11；C8 格式类交 G4，C12 计入矛盾）=0（含六类故障：有引无表/有表无引/编号错位/年份不一致/页码缺失/转引未标注）；核心论据（A001 标是否核心=是）已核验率=100%；无法核验≤10%（带【需用户补充/核验】或【待用户运行回传】的论据一律计入分子与分母）且逐条交代列入《用户核验清单》；直接引语带页码率=100%；由 08 补写的著录字段=0；标「已核验」但无核验存证=0（发现即降为部分核验）；本轮能力档<C3 时「已核验」计数=0；高风险且未列入《用户核验清单》=0；与 T05 数字抽查覆盖率≥30%（核心结论相关数字 100%）且摘要/结果/讨论/图表/修回信五处同一指标逐字一致；研究缺口论证或关键结论位点未出现 V/VI 级证据（≥1 条即直接判不通过，不受 10% 容差豁免）",
+        "conditionalPass": "条件通过（能力受限），四条件同时满足：①本轮能力档为 C1 或 C2（已在 T08 §一 声明）；②核心论据 0 矛盾且 0 无法核验（其「部分核验」者附原文定位）；③全部未核验/未达标项已写入《用户核验清单》并逐条写明「需要什么材料、用在哪里」，且所有条目标注真实（未把无 C3 能力项标为已核验）；④用户已对该清单逐条确认（确认率=100%，记录写入 T08 §七）。后果：仅放行至 09 出条件性意见并标 ⚠️ 溯源未闭环，不得进入 10 的送审/结题交付，不得声称「引用已核验」；G3 前确认率须保持 100%。缺任一条件判不通过",
+        "failAction": "矛盾级或门禁集 C 码非零或 V/VI 支撑缺口 → ⛔ 溯源阻断：N 项待处理，暂停向 09/10 交付，回环 L2 退 02 补检索（上限 2 轮），正文/图表/著录问题退原产出 Bot（05/04/07，08 只核验不代写）；修回后增量复验（G1-R<n>）未过 → 回环 L5 退 09/08。满足《G1 三态》四条件的可走「条件通过（能力受限）」出口"
+      },
+      {
+        "id": "G2",
+        "name": "去AI味",
+        "owner": "bot-06-deai-editing",
+        "after": "E",
+        "pass": "自检评分≥14/20（≥18直通、14–17微调后通过；≥18直通后残留问题只能为中/低严重度）；维度3(事实/数字零篡改)、维度4(文献锚点与引用真实性)、维度8(学术语体与立场边界)任一为0分一票否决不放行（维度4为06自评初判，以08在G1复核为准）；高严重度问题=0（高/阻断不得豁免）且阻断级问题（M31/M32/V11）=0。T07结论「通过」「通过（微调后）」均登记为「通过」，「不通过（退回）」登记为「不通过」",
+        "failAction": "7–13分先由06自改一轮（自改轮不计L1上限），复评仍≤13回05重写该段（走L1，上限2轮）；首评≤6直接回05整段重写（走L1）；维度3=0回04核T05或02补证，维度4=0转02/08补证核引，维度8=0由05/06校准Hedging；发现编造文献/DOI/数值即⛔冻结交付并触发G1重跑；超出L1上限升级用户裁决"
+      },
+      {
+        "id": "G3",
+        "name": "投稿前双检",
+        "owner": [
+          "bot-09-peer-review-rebuttal",
+          "bot-08-provenance-citation"
+        ],
+        "after": "I",
+        "precondition": "G1 与 G4 均已通过（G1∥G4 并行完成后才启动 G3；G1 允许「通过」或「条件通过（能力受限）」，后者须《用户核验清单》确认率=100%，否则视同未通过）且 G2 已通过（T07 总分≥14/20 且维度 3/4/8 不为 0、高严重度=0、阻断级=0），状态以主理人登记为准，09 不得自行推断",
+        "pass": "无未关闭 Major（Major 100% 闭环，逐条核对「声称已改」与正文一致）；所有「无法核验」项已由用户确认；无 ⛔ 阻断标记；本轮修回触发的 G2 与 G1 增量重跑已通过（轮次号 G2-R<n>/G1-R<n> 与修回R<n> 分列并附差异摘要）；09 未触发阻断线（折算均分<2.0〔≈总分<14/35〕、任一维度=1、D7≤2、存在未关闭 Major 任一命中即阻断）；G1 为条件通过时只能出「有条件送审」结论",
+        "failAction": "未过阻断线 → 09 在摘要首行输出 ⛔ 暂不建议投稿：原因 并给最小解除动作集，按缺口回退 05 正文 / 04 数据 / 06 表达 / 08 核验 / 07 图表；回环 L3（09→05 Major 未闭环，上限 3 轮）与 L4/L5（修回即回环，各上限 3 轮）；累计 3 轮仍有未关闭 Major → 上报用户三选项（继续修/降档投稿/暂缓），不得自行放行"
+      },
+      {
+        "id": "G4",
+        "name": "图表格式",
+        "owner": "bot-07-figures-format",
+        "after": "F",
+        "pass": "图表自明（脱离正文可读懂，Caption 七要素齐全：测了什么/怎么测/n/误差定义/缩写/显著性/数据来源）；分辨率与尺寸达标（版式宽度匹配、图内字印刷 ≥6 pt、矢量 PDF/EPS 与 600 dpi TIFF、字体嵌入）；GB/T 7714—2025 著录零错误（缺失字段留占位不猜测）；三线表规范（无竖线/斜线、小数位一致、缺失符号统一）；图表编号连续且与正文交叉引用一致",
+        "failAction": "退回07重排；格式未达标不得进入G3"
+      },
+      {
+        "id": "G5",
+        "name": "整合一致性与合规",
+        "owner": "bot-00-orchestrator",
+        "after": "J",
+        "pass": "术语编号交叉引用统一；Bot间无矛盾；占位符已汇总并逐条给出处置记录；全文Bot slug与config/id-registry.md一致；10合规红线零违反（查重率≤硬约束、仅白名单降重手法、答辩问题库齐全）",
+        "failAction": "退回10；出现不正当降重迹象或材料缺失即⛔合规阻断，暂停送审/结题并升级用户"
+      }
+    ],
+    "loops": [
+      {
+        "id": "L1",
+        "kind": "loop",
+        "from": "bot-06-deai-editing",
+        "to": "bot-05-paper-writing",
+        "trigger": "G2 总分 ≤13/20（7–13 先由 06 自改一轮不计轮，复评仍 ≤13 或首评 ≤6 直接回 05 重写）或维度 3/4/8 任一为 0，或高严重度/阻断级（M31/M32/V11）≠0",
+        "maxRounds": 2,
+        "onExhaust": "升级用户，附 T07 评分与差异摘要"
+      },
+      {
+        "id": "L2",
+        "kind": "loop",
+        "from": "bot-08-provenance-citation",
+        "to": "bot-02-literature-review",
+        "trigger": "出现「矛盾」条目，或无法核验占比 >10%，或双向一致性门禁集 C 码任一项 >0，或标「已核验」无核验存证，或 V/VI 出现在研究缺口/关键结论位点（V/VI 布尔项命中即 G1 不通过，不受 10% 容差豁免）",
+        "maxRounds": 2,
+        "onExhaust": "升级用户（补检索/改用自有文献，或在满足 G1 三态四条件时判 条件通过（能力受限）放行 09 出条件性意见）"
+      },
+      {
+        "id": "L3",
+        "kind": "loop",
+        "from": "bot-09-peer-review-rebuttal",
+        "to": "bot-05-paper-writing",
+        "trigger": "Major 意见未闭环（修回链路：09 → 05 定点改 → 06 增量 G2-R<n> → 07∥08 增量 G1-R<n> → 09 复核）",
+        "maxRounds": 3,
+        "onExhaust": "上报用户三选项：继续修 / 降档投稿 / 暂缓"
+      },
+      {
+        "id": "L4",
+        "kind": "loop",
+        "from": "bot-09-peer-review-rebuttal",
+        "to": "bot-06-deai-editing",
+        "trigger": "修回即回环（必经）：每轮修回后增量重跑 G2，带轮次号 G2-R<n>（对应 修回R<n>）与差异摘要",
+        "maxRounds": 3,
+        "onExhaust": "未复验即判 G3 前置不满足，退回 09"
+      },
+      {
+        "id": "L5",
+        "kind": "loop",
+        "from": "bot-09-peer-review-rebuttal",
+        "to": "bot-08-provenance-citation",
+        "trigger": "修回即回环（必经）：每轮修回后新增引用与数字增量重跑 G1，带轮次号 G1-R<n> 与差异摘要",
+        "maxRounds": 3,
+        "onExhaust": "新引用无法核验标【需用户补充/核验】并计 G1 分母，G1 判不通过即升级用户"
+      },
+      {
+        "id": "L6",
+        "kind": "loop",
+        "from": "bot-04-data-analysis",
+        "to": "bot-03-experiment-design",
+        "trigger": "数据不支持原设计：命中 T04 §5.4 / T05 §〇 量化触发线 ①–⑨（实测 N<计划 80%、EPV<10、主结局缺失>5%、关键协变量缺失>20%、实测 ICC>设计 2 倍、实测效应量<计划 50%、α/ω<.60 或 AVE<.40、重映射后仍缺 >1 个变量、变量不存在）→ 04 出《L6 回环申请单》经主理人裁决（04 不得直接派单 03；T04 版本偏差表与预注册偏离说明由 03 出具）",
+        "maxRounds": 1,
+        "onExhaust": "升级用户三选项：改设计重采 / 降为探索性并撤预注册引用 / 终止该 H 或 RQ"
+      },
+      {
+        "id": "L7",
+        "kind": "loop",
+        "name": "证据/数值补锚回环（05/06 → 02/04）",
+        "maxRounds": 2,
+        "sharedCounter": "L7_used（05 与 06 两侧共用同一台账计数器，合计上限 2 轮）",
+        "edges": [
+          {
+            "from": "bot-06-deai-editing",
+            "to": "bot-02-literature-review",
+            "via": "主理人派单、bot-05-paper-writing 登记台账",
+            "trigger": "L7 补证回环：06 判维度 4（文献锚点缺失或不可回指 T03 L001）无法就地补锚 → 出《证据缺口单》（EG-01 起），02 回填 T03 并升版",
+            "onExhaust": "升级用户；缺证句保留【需用户补充/核验】，禁止自造引用"
+          },
+          {
+            "from": "bot-06-deai-editing",
+            "to": "bot-04-data-analysis",
+            "via": "主理人派单、bot-05-paper-writing 登记台账",
+            "trigger": "L7 补证回环：06 判维度 3（数值缺失或无法回指 T05 表号）无法就地补锚 → 《证据缺口单》，04 补 T05 并由用户回传脚本输出",
+            "onExhaust": "升级用户；缺数值句保留占位标记，06/05 不得自行计算"
+          },
+          {
+            "from": "bot-05-paper-writing",
+            "to": "bot-02-literature-review",
+            "via": "主理人派单（§5.7.3 补检索需求）",
+            "trigger": "L7（05 侧登记处置）：05 在 §四.12 论证链 Warrant 缺证、补 I–IV 支撑缺口、补全文细节或替换 V/VI → 出《补检索需求》，回 02 补检更新 T03",
+            "onExhaust": "升级用户；未回传前保留【需用户补充/核验】占位"
+          },
+          {
+            "from": "bot-05-paper-writing",
+            "to": "bot-04-data-analysis",
+            "via": "主理人派单（§四.12 登记）",
+            "trigger": "L7（05 侧登记处置）：正文所需数值在 T05 中不存在或口径不一致 → 回 04 按 SAP 重跑或补充分析，禁止 05 自行计算",
+            "onExhaust": "升级用户；结果句保留【待用户运行回传】或【需用户补充/核验】"
+          }
+        ]
+      }
+    ],
+    "stageConditions": {
+      "authority": "判据全文唯一源：config/id-registry.md §二 C1–C4 表；细化判据 C1 = prompts/01 §五 4) + templates/T02 §三，C2 = prompts/02 §五 8) + templates/T03 §4.3，C3 = prompts/03 §四 Step 8 与 T04，C4 = prompts/04 Step 8 / §六 / §八。摘要同步至 prompts/00 §7.1、templates/T01 §6.1、bot.md、README.md，各处不得另立阈值或改写状态名。",
+      "C1": {
+        "owner": "bot-01-topic-proposal",
+        "states": [
+          "通过",
+          "条件通过（需调整后复评）",
+          "条件通过（待补充态）",
+          "不通过"
+        ],
+        "pDimensionRule": "缺材料维度记「待补充（P）」：不参与本轮加权，非 P 维度有效权重按 wᵢ′=wᵢ/Σ非P权重 归一化，P 清单与归一化式在判定说明中列出；不得把「未提供材料」当作低分依据。",
+        "redlineRule": "一票否决与红线仅据事实/实测分触发，不据 P 触发；数据可得性 ≤2 须有用户书面来源说明方可否决，无材料一律记 P；不设「保守值=1 锁总分上限」类规则。",
+        "passRule": "证据齐备态（无 P 且 HB-02-GAP 已回传）：加权 ≥3.5 且无红线与单项=1 → 通过；2.5 ≤ 总分 < 3.5 且已给 Scope Ladder（SL-1–SL-3）与调整方案并经用户确认 → 条件通过（需调整后复评）（未经 SL 方案/用户确认则判不通过）；<2.5 或单项=1 且无 SL 确认 → 不通过。须同时满足创新点四型论证齐全与缺口有 L001/G-01 编号且支撑证据不含 V/VI。",
+        "unlockOnPass": "「通过」或「条件通过（需调整后复评）」放行 02 检索执行与 03 方案骨架预研；05 正文写作解锁不单独由 C1 决定，必须同时满足 C2 三字段同向放行（见 C2.interlock）且 05 §三之一.3 的 C1/进度标记拦截条件不触发。",
+        "pendingStateRule": "存在任一待补充（P）维度，或 HB-02-GAP / T03 的 L 编号与缺口证据尚未回传（非 P 权重已归一化、已据现有材料计算） → 条件通过（待补充态）；同时由主理人登记进度标记「⏸ 证据待执行：N 项」（见 progressMarks），未回传前对应维度/缺口标【需用户补充/核验】或【研究空白待证】，不得伪造已证实创新点。"
+      },
+      "C2": {
+        "owner": "bot-02-literature-review",
+        "states": [
+          "通过",
+          "条件通过（待检索态）",
+          "不通过"
+        ],
+        "split": {
+          "C2-a": "检索可复现性：S1–S8 适用库组齐全且字段/限定/日期/版本留痕；查全 ≥0.8 与查准阈值的测法写死（待检索态允许 N/A）；纳入排除成对且 R1–R7 / R8 单列 / R9 / R10 / R99 编码与 T03 同源；PRISMA 四条守恒式结构就位。",
+          "C2-b": "证据充分性：仅已回传态且 n 经主理人按综述类型校准后判定 —— 纳入 ≥n、四条守恒式与矩阵行数=n5−n6 全对上、不可核验占比 ≤10%、强度中/强且各 ≥2 条独立 I–IV 支撑的有效 Gap ≥1 且缺口位 V/VI 支撑=0。"
+        },
+        "pendingStateTriggers": [
+          "无联网且未收到检索回传",
+          "检索或筛选未执行",
+          "n 未定（未校准）",
+          "综述类型未定导致 n 无法选型"
+        ],
+        "nUndefinedRule": "n 未定或触发上述任一条件 → 判「条件通过（待检索态）」，C2-b 标【待用户执行检索】不计失败，不得判不通过、不得套用「02 一轮内自补」。",
+        "interlock": [
+          {
+            "c2_status": "通过",
+            "release_scope": "允许05写作",
+            "05_write_gate": "允许 05 写作（仅限库内 L 编号与 I–IV 缺口证据）"
+          },
+          {
+            "c2_status": "条件通过（待检索态）",
+            "release_scope": "仅03方案骨架_禁入05写作",
+            "05_write_gate": "禁止进入 05 写作（互锁中）"
+          },
+          {
+            "c2_status": "不通过",
+            "release_scope": "禁止05与定稿",
+            "05_write_gate": "禁止进入 05 写作（互锁中）"
+          }
+        ],
+        "releaseOn": "用户回传后 02 在 1 轮内完成提取、守恒核对与 Gap 定稿，升版 v1.1 重算 C2-a/C2-b；仅当 C2 变为「通过」时在 HB-02-EVIDENCE/HB-02-GAP 写明 c2_status: 通过 与 release_scope: 允许05写作，主理人据此解除 05 互锁。"
+      },
+      "progressMarks": {
+        "⏸ 证据待执行：N 项": "非阻断进度标记（登记于 config/id-registry.md §四）。N>0 期间：批次标「条件完成」、05 写作互锁保持不解除、该 N 项不得计入 G5 终检的「已核验」口径；用户回传并复评通过后撤销。"
+      },
+      "C3": {
+        "owner": "bot-03-experiment-design",
+        "states": [
+          "通过",
+          "不通过"
+        ],
+        "rule": "样本量参数（效应量/α/power）齐全；变量操作化与量表来源明确；IRB 路径与预注册已提示；有 Plan B。参数来源约束：效应量与 α 的取值必须写明来源（T03 的 L001 条目 / 用户给定 / 【需用户补充/核验】 三选一），无来源的效应量视为该参数缺失，闸门不过。",
+        "failAction": "C 级自检点：03 在 1 轮内自补，不触发跨 Bot 回退。"
+      },
+      "C4": {
+        "owner": "bot-04-data-analysis",
+        "states": [
+          "通过",
+          "不适用（方案态）",
+          "不通过（交付失败重做）"
+        ],
+        "normalStatePass": "已回传数据与脚本输出：清洗日志行数守恒；软件/包版本、随机种子、SCR- 脚本路径齐全；每个结果带效应量与 95%CI；§六 第 11/12 条硬断言通过（结果表零非脚本来源数值）。",
+        "planStateRule": "未回传原始数据/脚本输出时判「不适用（方案态）」：只核 SAP 完整性、代码可运行性、数据字典与 §六 第 1–5、8、10、15 条；结果表所有结果单元格必须为 {{待脚本输出}}，第 11/12 条硬断言仍强制执行（出现任何非脚本来源数值即判交付失败，04 重做，不得借不适用豁免）；自检清单第 6、7、9 条标「不适用（方案态）」。一旦回传真实结果数值即转正常态重判。",
+        "gateScope": "C4 属 C 级自检点（1 轮内自补，不跨 Bot 回退；命中 T04 §5.4 ①–⑨ 另走 L6）。方案态仅放行带占位的骨架阶段交付，G3/G5 正式投稿/送审判定前 C4 必须为正常态「通过」。"
+      }
+    },
+    "auxiliaryFlows": [
+      {
+        "id": "AUX-RISK",
+        "kind": "auxiliary",
+        "from": "bot-03-experiment-design",
+        "to": "bot-01-topic-proposal",
+        "via": "主理人中转（不占 L1–L7 回环编号）",
+        "handoff": "HB-03-RISK",
+        "trigger": "HB-03-RISK 中可行性类风险（样本量不可达、伦理不可过、周期超限、关键设备或数据不可得）概率=高且影响=高，或 C3 判不通过 → 回 01 收缩 Scope Ladder（SL-1–SL-3）或换题，01 定向升 v1.2",
+        "maxRounds": 1,
+        "onExhaust": "主理人上报用户裁决换题或终止"
+      },
+      {
+        "id": "AUX-EVID",
+        "kind": "auxiliary",
+        "from": "user",
+        "to": "bot-02-literature-review",
+        "via": "主理人派单（不占 L1–L7 回环编号）",
+        "handoff": "HB-02-EVIDENCE / T03 升 v1.1",
+        "trigger": "证据回传：用户回传检索导出/命中记录或补齐材料后，02 在 1 轮内完成筛选、T03 升 v1.1、重算 C2-a/C2-b 并更新三字段互锁；01 同步对 P 维度复评升 v1.1 并申请撤销「⏸ 证据待执行：N 项」",
+        "maxRounds": 1,
+        "onExhaust": "仍缺材料则维持 C2 条件通过（待检索态）/ C1 条件通过（待补充态），05 写作互锁不解除"
+      }
+    ]
+  },
+  "playbooks": [
+    {
+      "id": "P1",
+      "name": "从零开题",
+      "sequence": [
+        "01",
+        "(02 ∥ 03预研)",
+        "01申报书框架",
+        "05成稿(HB-05-DRAFT)",
+        "06(G2)",
+        "(08(G1) ∥ 07(G4))",
+        "主理人G5"
+      ],
+      "trigger": "帮我定题 / 开题报告"
+    },
+    {
+      "id": "P2",
+      "name": "论文全流程",
+      "sequence": [
+        "01",
+        "02",
+        "03",
+        "04",
+        "05",
+        "06(G2)",
+        "(07(G4) ∥ 08(G1))",
+        "09(G3)",
+        "定点修后 06增量（G2-R<n>）→ (07 ∥ 08)增量（G1-R<n>等）",
+        "10"
+      ],
+      "trigger": "从选题到投稿"
+    },
+    {
+      "id": "P3",
+      "name": "投稿冲刺",
+      "sequence": [
+        "05定点修",
+        "06(G2)",
+        "(08(G1) ∥ 07(G4))",
+        "09(G3)",
+        "04/05/07定点修",
+        "06增量（G2-R<n>）",
+        "(07 ∥ 08)增量（G1-R<n>等）",
+        "G3判定"
+      ],
+      "trigger": "要投了，帮我体检"
+    },
+    {
+      "id": "P4",
+      "name": "修回救援",
+      "sequence": [
+        "09解析分级",
+        "定点修(04/05/07)",
+        "06增量（G2-R<n>）",
+        "(07 ∥ 08)增量（G1-R<n>等）",
+        "09出Response Letter"
+      ],
+      "trigger": "收到审稿意见了"
+    },
+    {
+      "id": "P5",
+      "name": "答辩准备",
+      "sequence": [
+        "06(G2)",
+        "(08(G1) ∥ 07(G4))",
+        "(10问题库 ∥ 10逻辑稿)",
+        "09模拟提问",
+        "(若改稿则 05定点修 → 06增量 → (07∥08)增量)",
+        "10结题清单"
+      ],
+      "trigger": "要答辩了"
+    },
+    {
+      "id": "P6",
+      "name": "单点咨询",
+      "sequence": [
+        "直接路由",
+        "主理人G5"
+      ],
+      "trigger": "明确单一诉求"
+    },
+    {
+      "id": "P7",
+      "name": "数据急救",
+      "sequence": [
+        "04",
+        "03(设计是否支持)",
+        "04",
+        "05写结果段",
+        "06(G2)",
+        "(08(G1) ∥ 07(G4))"
+      ],
+      "trigger": "数据跑不出结果"
+    },
+    {
+      "id": "P8",
+      "name": "盲审送审体检",
+      "sequence": [
+        "06(G2)",
+        "(08(G1) ∥ 07(G4))",
+        "09(三人格评审 + 盲审场景加压)",
+        "(修回走 L3/L4/L5 增量复验)",
+        "10(查重自查/结题清单)",
+        "主理人出体检报告"
+      ],
+      "trigger": "要送盲审"
+    }
+  ],
+  "templates": [
+    "templates/T01-任务拆解清单.md",
+    "templates/T02-选题可行性评估矩阵.md",
+    "templates/T03-文献矩阵.md",
+    "templates/T04-研究方案与实验设计.md",
+    "templates/T05-统计分析方案与结果表.md",
+    "templates/T06-论文章节草稿骨架.md",
+    "templates/T07-去AI味审校报告.md",
+    "templates/T08-溯源核验表与引用对应清单.md",
+    "templates/T09-模拟审稿意见与修回方案.md",
+    "templates/T10-查新检索需求单.md"
+  ],
+  "starterPrompts": [
+    "启动多Bot协作，帮我完成博士选题调研与课题申报框架",
+    "调度文献综述Bot和选题Bot，论证我的研究空白与创新点",
+    "让实验设计Bot和数据分析Bot一起优化我的研究方案",
+    "多Bot协作完成论文写作、去AI味审校和图表规范",
+    "让溯源核查Bot逐条检查我的论据和参考文献对应关系",
+    "模拟审稿Bot按盲审标准审我的论文，并给出修回方案",
+    "查重合规Bot和答辩Bot帮我准备预答辩与答辩问题",
+    "主理人Bot统筹，从选题到投稿修回做全流程规划"
+  ],
+  "finalDeliverableStructure": [
+    "一、本次任务边界",
+    "二、交付物清单",
+    "三、核心结论与建议",
+    "四、逐条交付内容（按科研阶段排序）",
+    "五、质量闸门记录",
+    "六、存疑与待用户核验清单",
+    "七、下一步建议"
+  ]
+}
